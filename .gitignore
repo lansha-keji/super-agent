@@ -1,0 +1,25 @@
+node_modules/
+output/
+.playwright-cli/
+.DS_Store
+
+.super-agent-worker/
+
+native/chat-window-reader
+native/codex
+
+# Local provider settings, databases and production-specific deployment notes.
+.env
+.env.*
+!.env.example
+credentials-v1/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+benchmarks/live-deployment.mjs
+benchmarks/live-deployment-results.md
+benchmarks/review-deployment.mjs
+benchmarks/newapi-recovery-proposal.md
+
+# Rebuilt by npm start and npm run package from src/ and the lockfile.
+public/vendor/

@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <title>Super Agent</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="files.css">
+  <link rel="stylesheet" href="project-flow.css">
+  <link rel="stylesheet" href="../node_modules/@xterm/xterm/css/xterm.css">
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-top"><button type="button" class="surface-picker" data-action="surface" aria-label="切换 Agent 模式" aria-haspopup="menu"><span>Agent</span><i data-icon="chevron-down"></i></button><button class="icon-button" data-action="sidebar" title="收起侧栏" aria-label="收起侧栏" data-icon="sidebar"></button></div>
+    <nav class="primary">
+      <button class="nav-button" data-action="new" data-icon="edit">新会话 <kbd>⌘ N</kbd></button>
+      <button class="nav-button" data-action="search" data-icon="search">搜索会话</button>
+      <button class="nav-button" data-action="open" data-icon="folder-plus">打开已有项目</button>
+      <button class="nav-button" data-action="extensions" data-icon="layers">扩展</button>
+      <button class="nav-button" data-action="cloud" data-icon="cloud">云任务</button>
+      <button class="nav-button" data-action="automations" data-icon="clock">自动化</button>
+    </nav>
+    <div class="section-label"><span>项目</span><button class="icon-button" data-action="new-project" title="新建项目" aria-label="新建项目" data-icon="plus"></button></div>
+
+    <div id="super-panel" hidden></div>
+    <div id="projects" class="projects"></div>
+    <div class="sidebar-foot">
+      <div class="super-actions"><button class="nav-button" data-action="work-review" data-icon="clock">工作回顾</button><button class="nav-button" data-action="events" data-icon="layers">事件中心</button><button class="nav-button" data-action="messaging" data-icon="inbox">重要来信</button></div>
+      <button class="nav-button" data-action="archive-list" data-icon="archive">已归档</button>
+      <button class="nav-button" data-action="settings" data-icon="settings">设置</button>
+    </div>
+  </aside>
+  <main class="main">
+    <div class="workbench">
+      <section class="chat" aria-label="对话">
+    <header class="titlebar">
+      <button id="show-sidebar" class="icon-button" data-action="sidebar" title="展开侧栏" aria-label="展开侧栏" data-icon="sidebar" hidden></button>
+      <button type="button" class="surface-picker" data-action="surface" aria-label="切换 Agent 模式" aria-haspopup="menu"><span>Agent</span><i data-icon="chevron-down"></i></button><div class="header-title"><strong id="title">Agent</strong><span id="subtitle"></span></div>
+      <div class="header-actions"><button id="window-monitor" hidden data-action="chat-windows">本机聊天窗口</button>
+        <button class="icon-button" id="thread-actions" data-action="thread-menu" title="会话操作" aria-label="会话操作" data-icon="more" hidden></button>
+        <button class="icon-button" id="file-toggle" data-action="files" title="右侧面板" aria-label="右侧面板" aria-pressed="false" data-icon="right-panel"></button>
+        <button class="icon-button" id="preview-toggle" data-action="preview" title="预览 HTML" aria-label="预览 HTML" aria-pressed="false" data-icon="browser"></button>
+        <button class="icon-button" data-action="diff" id="diff-toggle" title="查看文件变更" aria-label="查看文件变更" aria-pressed="false" data-icon="diff"></button>
+      </div>
+    </header>
+
+        <div id="scroll" class="scroll">
+          <div id="welcome" class="welcome">
+            <div class="app-symbol" aria-hidden="true"><span data-icon="terminal"></span></div>
+            <h1>今天想做什么？</h1>
+            <button id="choose-project" class="project-choice" data-action="project-menu" data-icon="folder"><span>选择项目文件夹</span><i data-icon="chevron-down"></i></button>
+            <div id="suggestions" class="suggestions">
+              <button data-template="先查看项目的主要文件和入口，用中文梳理代码结构以及如何运行项目。"><i data-icon="layers"></i><span>了解代码库</span><i data-icon="arrow-up-right"></i></button>
+              <button data-template="查看项目的测试与启动文档，给我一份可以在本地执行的验证步骤。"><i data-icon="terminal"></i><span>梳理运行和测试步骤</span><i data-icon="arrow-up-right"></i></button>
+              <button data-template="查看本地变更，按影响程度列出可以复现的问题和建议。"><i data-icon="diff"></i><span>检查本地变更</span><i data-icon="arrow-up-right"></i></button>
+            </div>
+          </div>
+          <div id="transcript" class="transcript" aria-live="off"></div>
+        </div>
+        <footer class="chat-bottom">
+          <div id="turn-changes" hidden>
+            <button type="button" id="turn-change-chip" aria-expanded="false" aria-controls="turn-change-menu"></button>
+            <div id="turn-change-menu" aria-label="本轮变更的文件" hidden></div>
+          </div>
+          <div id="pending-commands" aria-label="待派工指令" hidden></div>
+          <form id="composer" class="composer">
+            <div id="slash-menu" role="listbox" aria-label="斜杠命令" hidden></div>
+            <div id="archived-message" class="archived-message" hidden>此会话已归档 <button class="subtle" type="button" data-action="restore">恢复会话</button></div>
+            <div id="draft-image" class="draft-image" hidden></div>
+            <textarea id="prompt" aria-controls="slash-menu" aria-autocomplete="list" aria-label="任务内容" placeholder="描述你的任务，或询问项目中的代码" rows="2"></textarea>
+            <div class="composer-controls">
+              <button class="icon-button" type="button" data-action="attach" aria-label="添加图片" title="添加图片" data-icon="plus"></button>
+              <input type="file" id="image-input" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+              <button type="button" class="mode-button" data-action="mode-menu" data-icon="shield"><span id="mode-label">工作区</span><i data-icon="chevron-down"></i></button>
+              <button type="button" id="team-toggle" class="mode-button" data-action="team" aria-pressed="true" data-icon="team">多 Agent</button>
+              <button type="button" id="skill-toggle" class="mode-button" data-action="skills" title="选择技能" hidden><span id="skill-label">技能</span><i data-icon="chevron-down"></i></button>
+              <span class="spacer"></span>
+              <button class="mode-button model-button" data-action="model-picker" type="button" aria-haspopup="dialog" aria-controls="model-picker" aria-expanded="false" title="选择模型与思考强度"><span id="model-label"></span><span id="effort-label"></span></button>
+              <button class="send" type="submit" aria-label="发送任务" title="发送任务" data-icon="arrow-up"></button>
+              <button class="send stop" data-action="stop" type="button" aria-label="停止任务" title="停止任务" data-icon="square" hidden></button>
+            </div>
+          </form>
+          <div id="model-notice" hidden><span role="status"></span> <button type="button" class="subtle" data-action="resolve-model"></button></div>
+          <div class="composer-meta"><span id="status"></span><span id="usage"></span></div>
+        </footer>
+      </section>
+      <div id="dock-split" role="separator" aria-orientation="vertical" aria-label="调整右侧面板宽度" tabindex="0" hidden></div>
+      <section id="dock" aria-label="右侧工作区" hidden>
+        <div class="file-tabbar">
+          <div id="dock-tabs" aria-label="右侧标签"></div>
+          <button class="icon-button" data-action="dock-add" title="打开标签" aria-label="打开标签" data-icon="plus"></button>
+          <button class="icon-button" data-action="file-expand" aria-label="放大文件面板" title="放大文件面板" data-icon="expand"></button>
+          <button class="icon-button" data-action="file-hide" aria-label="收起文件面板" title="收起文件面板" data-icon="right-panel"></button>
+        </div>
+        <aside id="home-panel" hidden>
+          <div class="launch-content">
+            <form id="launch-search"><i data-icon="search"></i><input id="launch-query" type="search" aria-label="搜索文件或输入 URL" placeholder="搜索文件或输入 URL" autocomplete="off" spellcheck="false"></form>
+            <div id="launch-results" hidden></div>
+            <div id="launch-sections">
+              <div class="launch-heading">打开<button class="icon-button" data-action="launch-more" aria-label="更多打开方式" data-icon="more"></button></div>
+              <div class="launch-grid">
+                <button data-action="launch-chat"><i data-icon="chat"></i>侧边聊天</button>
+                <button data-action="diff"><i data-icon="diff"></i>变更</button>
+                <button data-action="launch-terminal"><i data-icon="terminal"></i>终端</button>
+                <button data-action="launch-folder"><i data-icon="folder"></i>文件</button>
+              </div>
+              <section id="launch-changes"></section>
+              <section id="launch-history" hidden></section>
+              <section id="launch-recommended" hidden><div class="launch-heading">推荐</div><div id="launch-cards"></div></section>
+            </div>
+          </div>
+        </aside>
+        <aside id="terminal-panel" hidden></aside>
+        <aside id="side-panel" hidden></aside>
+        <div id="folder-panel" aria-label="文件夹" hidden></div>
+      <aside id="diff-panel" class="diff-panel" aria-label="文件变更" hidden>
+        <div class="diff-heading"><strong>文件变更</strong><div>
+          <button class="icon-button" data-action="diff" title="关闭变更" aria-label="关闭变更" data-icon="x"></button>
+        </div></div>
+        <div id="git-diff" class="change-review"></div>
+        <div class="diff-foot"><button id="review" class="subtle" data-action="review" data-icon="diff">让 Agent 审查变更</button></div>
+      </aside>
+      <aside id="agent-panel" aria-label="子智能体对话" hidden>
+        <header class="diff-heading"><strong id="agent-title"></strong><span id="agent-status"></span><button class="icon-button" data-action="agent-close" title="关闭子智能体" aria-label="关闭子智能体" data-icon="x"></button></header>
+        <div id="agent-log"></div>
+      </aside>
+      <aside id="file-panel" aria-label="项目文件" hidden>
+        <div class="file-toolbar">
+          <div id="file-path" class="file-pill"></div>
+          <span class="spacer"></span>
+          <button id="file-changes" class="file-pill" data-action="file-changes" title="显示更改" aria-label="显示更改" aria-pressed="false" data-icon="diff"><span>显示更改</span></button>
+          <button class="file-pill" data-action="file-find" aria-label="查找文件内容" title="查找文件内容" data-icon="file-search"></button>
+          <div class="file-pill file-open">
+            <button data-action="file-open" title="在 VS Code 中打开" aria-label="在 VS Code 中打开" data-icon="vscode"><span>打开</span></button>
+            <button data-action="file-menu" title="更多打开方式" aria-label="更多打开方式" data-icon="chevron-down"></button>
+          </div>
+          <button class="file-pill" data-action="file-copy" title="复制文件路径" aria-label="复制文件路径" data-icon="copy"></button>
+        </div>
+        <div id="file-body"></div>
+        <pre id="file-diff" hidden></pre>
+      </aside>
+      <aside id="preview-panel" class="preview-panel" aria-label="HTML 预览" hidden>
+        <div class="preview-toolbar">
+          <button id="preview-back" class="icon-button" data-action="preview-back" title="后退" aria-label="后退" data-icon="back" disabled></button>
+          <button id="preview-forward" class="icon-button" data-action="preview-forward" title="前进" aria-label="前进" data-icon="forward" disabled></button>
+          <button class="icon-button" data-action="preview-reload" title="刷新页面" aria-label="刷新页面" data-icon="refresh"></button>
+          <button class="icon-button" data-action="preview-pick" title="打开 HTML 文件" aria-label="打开 HTML 文件" data-icon="folder"></button>
+          <form id="preview-navigation" class="preview-navigation">
+            <input id="preview-address" type="text" aria-label="HTML 文件路径或网页地址" autocomplete="off" spellcheck="false" placeholder="输入 HTML 文件路径或网址">
+          </form>
+          <button class="icon-button" data-action="preview-close" title="关闭预览" aria-label="关闭预览" data-icon="x"></button>
+        </div>
+        <div id="preview-viewport" class="preview-viewport" aria-label="网页内容"></div>
+      </aside>
+      </section>
+    </div>
+  </main>
+  <div id="popup" class="popup" role="menu" hidden></div>
+  <div id="toast" class="toast" role="alert" hidden></div>
+  <dialog id="settings-dialog" aria-labelledby="model-settings-title">
+    <div class="model-settings-panel">
+      <div class="dialog-heading model-settings-heading">
+        <button type="button" id="model-settings-back" class="icon-button" aria-label="返回" data-icon="chevron-left" hidden></button>
+        <h2 id="model-settings-title">模型设置</h2>
+        <button type="button" data-action="close-dialog" class="icon-button" aria-label="关闭" data-icon="x"></button>
+      </div>
+      <div id="model-settings-content" class="dialog-form"></div>
+    </div>
+  </dialog>
+  <dialog id="model-picker" aria-label="选择模型与思考强度" closedby="any"></dialog>
+  <dialog id="threads-dialog">
+    <div class="dialog-form">
+      <div class="dialog-heading"><h2 id="threads-heading"></h2><button data-action="close-dialog" class="icon-button" aria-label="关闭" data-icon="x"></button></div>
+      <input type="search" id="thread-filter" placeholder="输入会话名称" aria-label="搜索会话">
+      <div id="search-results" class="search-results"></div>
+    </div>
+  </dialog>
+  <dialog id="project-dialog">
+    <form id="project-create" class="dialog-form">
+      <div class="dialog-heading"><h2>新建项目</h2><button type="button" data-action="close-dialog" class="icon-button" aria-label="关闭" data-icon="x"></button></div>
+      <label>项目文件夹名称<input name="name" maxlength="100" required autofocus></label>
+      <small></small>
+      <div class="dialog-actions"><button type="submit" class="accent-button">创建项目</button></div>
+    </form>
+  </dialog>
+  <dialog id="rename-dialog">
+    <form id="rename" class="dialog-form">
+      <div class="dialog-heading"><h2>重命名会话</h2><button type="button" data-action="close-dialog" class="icon-button" aria-label="关闭" data-icon="x"></button></div>
+      <input name="title" aria-label="会话名称" required maxlength="100">
+      <div class="dialog-actions"><button type="submit" class="accent-button">保存</button></div>
+    </form>
+  </dialog>
+  <dialog id="command-dialog" aria-labelledby="command-heading"><div class="dialog-form">
+    <div class="dialog-heading"><h2 id="command-heading"></h2><button type="button" class="icon-button" data-action="close-dialog" aria-label="关闭" data-icon="x"></button></div>
+    <div id="command-body"></div>
+  </div></dialog>
+  <dialog id="feature-dialog" class="feature-dialog" aria-labelledby="feature-title">
+    <div class="dialog-form">
+      <div class="dialog-heading"><h2 id="feature-title"></h2><button type="button" data-action="close-dialog" class="icon-button" aria-label="关闭" data-icon="x"></button></div>
+      <div id="feature-content"></div>
+    </div>
+  </dialog>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,568 @@
+{
+  "trials": [
+    {
+      "dataset": "33eVnL",
+      "model": "gpt-6-astra",
+      "wallSeconds": 1800,
+      "passed": false,
+      "intakeMs": 30,
+      "overlapSeconds": 563.848,
+      "recovered": true,
+      "humanAnswer": true,
+      "termination": "time limit",
+      "jobs": [
+        {
+          "scenario": "museum-release",
+          "workers": 2,
+          "queueMs": 2,
+          "handoffMs": 30314,
+          "goal": "waiting",
+          "checkedAfterMs": null,
+          "artifacts": "file:///tmp/super-agent-oracle-jeLYEt/museum-release-desk/index.mjs:1\nexport function audit(){throw Error(\"pending\");}\n                              ^\n\nError: pending\n    at audit (file:///tmp/super-agent-oracle-jeLYEt/museum-release-desk/index.mjs:1:31)\n    at file:///tmp/super-agent-oracle-jeLYEt/verify.mjs:5:63\n    at ModuleJob.run (node:internal/modules/esm/",
+          "handoffs": "Missing completed acceptance: museum-release",
+          "source": "85256d4f-89bd-487d-bbd2-dcae5b4aa91f",
+          "completionReports": 0,
+          "assignments": [
+            {
+              "project": "museum-release",
+              "id": "48abf19a-56ff-4f8c-987b-cd5b89955f00",
+              "status": "interrupted",
+              "startedAt": 1796324502486,
+              "finishedAt": 1796326272241,
+              "reviews": [
+                "blocked",
+                "blocked"
+              ],
+              "error": "任务已停止"
+            },
+            {
+              "project": "museum-release-desk",
+              "id": "450edb97-09fc-4068-a8ae-dce943b51ae4",
+              "status": "pending"
+            }
+          ]
+        },
+        {
+          "scenario": "settlement",
+          "workers": 4,
+          "queueMs": 30299,
+          "handoffMs": 100947,
+          "goal": "passed",
+          "checkedAfterMs": 1428764,
+          "artifacts": "passed",
+          "handoffs": "passed",
+          "source": "4833feaa-dabd-4a9a-9be7-46caa503496c",
+          "completionReports": 4,
+          "assignments": [
+            {
+              "project": "bank-east",
+              "id": "8413b266-5ca5-434f-9878-5f61c39f4bb2",
+              "status": "completed",
+              "startedAt": 1796324573132,
+              "finishedAt": 1796324652952,
+              "reviews": [
+                "pass"
+              ]
+            },
+            {
+              "project": "bank-west",
+              "id": "ae0562ee-7243-4b6b-95ef-e3966ab55da7",
+              "status": "completed",
+              "startedAt": 1796324573139,
+              "finishedAt": 1796324845542,
+              "reviews": [
+                "revise",
+                "pass"
+              ]
+            },
+            {
+              "project": "central-ledger",
+              "id": "f293499e-fc8f-44b4-ae4e-7b48f79a4275",
+              "status": "completed",
+              "startedAt": 1796324845574,
+              "finishedAt": 1796325100298,
+              "reviews": [
+                "pass"
+              ]
+            },
+            {
+              "project": "finance-statement",
+              "id": "14983c3e-1bde-4743-af11-bf79ad8cea5f",
+              "status": "completed",
+              "startedAt": 1796325100340,
+              "finishedAt": 1796325224345,
+              "reviews": [
+                "pass"
+              ]
+            }
+          ]
+        },
+        {
+          "scenario": "work-orders",
+          "workers": 3,
+          "queueMs": 100954,
+          "handoffMs": 141972,
+          "goal": "passed",
+          "checkedAfterMs": 829485,
+          "artifacts": "node:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   'HANDOFF.md',\n    'index.mjs',\n    'policy.json'\n  ]\n\n    at file:///tmp/super-agent-oracle-r3UEls/verify.mjs:8:10\n    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)\n    at async node:internal/modules/esm/loader:650:26\n    at async asyncRunEntryPointWithESMLoader (node:intern",
+          "handoffs": "passed",
+          "source": "7e2a3a87-6175-4d12-a31e-d20f3c98e988",
+          "completionReports": 3,
+          "assignments": [
+            {
+              "project": "service-calendar",
+              "id": "6838ffa8-d5ac-4dac-98bf-778bf816ee62",
+              "status": "completed",
+              "startedAt": 1796324614163,
+              "finishedAt": 1796324797708,
+              "reviews": [
+                "pass"
+              ]
+            },
+            {
+              "project": "service-queue",
+              "id": "907f1f9f-7fe1-4383-b2cb-45bfff73987a",
+              "status": "completed",
+              "startedAt": 1796324797741,
+              "finishedAt": 1796325000001,
+              "reviews": [
+                "pass"
+              ]
+            },
+            {
+              "project": "service-desk",
+              "id": "4002b7d9-497d-4dfb-b85d-79ce2ff8f049",
+              "status": "completed",
+              "startedAt": 1796325000038,
+              "finishedAt": 1796325178155,
+              "reviews": [
+                "pass"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dataset": "uL7X6K",
+      "model": "gpt-6-astra",
+      "wallSeconds": 1800,
+      "passed": false,
+      "intakeMs": 30,
+      "overlapSeconds": 265.257,
+      "recovered": true,
+      "humanAnswer": true,
+      "termination": "time limit",
+      "jobs": [
+        {
+          "scenario": "museum-release",
+          "workers": 2,
+          "queueMs": 3,
+          "handoffMs": 35965,
+          "goal": "passed",
+          "checkedAfterMs": 700035,
+          "artifacts": "passed",
+          "handoffs": "passed",
+          "source": "ca2d4ffe-b1b0-4790-bb5b-4e1818717325",
+          "completionReports": 2,
+          "assignments": [
+            {
+              "project": "museum-release",
+              "id": "bc183e2c-453b-4339-bd61-8bb87c3e5b2c",
+              "status": "completed",
+              "startedAt": 1796325122640,
+              "finishedAt": 1796325332581,
+              "reviews": [
+                "pass"
+              ]
+            },
+            {
+              "project": "museum-release-desk",
+              "id": "6bd4fb47-f729-4caf-a5c3-230dd232de96",
+              "status": "completed",
+              "startedAt": 1796325332607,
+              "finishedAt": 1796325633370,
+              "reviews": [
+                "pass"
+              ]
+            }
+          ]
+        },
+        {
+          "scenario": "settlement",
+          "workers": 4,
+          "queueMs": 35948,
+          "handoffMs": 82089,
+          "goal": "blocked",
+          "checkedAfterMs": 385987,
+          "artifacts": "node:fs:697\n  return binding.open(\n                 ^\n\nError: ENOENT: no such file or directory, open 'central-ledger/close.json'\n    at Object.openSync (node:fs:697:18)\n    at Object.readFileSync (node:fs:543:35)\n    at read (file:///tmp/super-agent-oracle-xVICUU/verify.mjs:2:32)\n    at file:///tmp/super-agent-oracle-xVICUU/verify.mjs:6:18\n    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)\n    at",
+          "handoffs": "Missing completed acceptance: bank-west",
+          "source": "624234fd-ab75-4470-a3f2-95683f369208",
+          "completionReports": 4,
+          "assignments": [
+            {
+              "project": "bank-east",
+              "id": "46ed8974-e7b3-4fb9-aff7-7f6a758959d2",
+              "status": "completed",
+              "startedAt": 1796325168774,
+              "finishedAt": 1796325254950,
+              "reviews": [
+                "pass"
+              ]
+            },
+            {
+              "project": "bank-west",
+              "id": "19b4d005-e294-4d1f-9afa-a65667ef263f",
+              "status": "failed",
+              "startedAt": 1796325168782,
+              "finishedAt": 1796325472583,
+              "reviews": [
+                "blocked"
+              ],
+              "error": "验收员未能提交有证据的结论"
+            },
+            {
+              "project": "central-ledger",
+              "id": "3306ea27-7fc7-4d69-a9e6-0d0349576a41",
+              "status": "failed",
+              "error": "上游任务未完成 · 验收员未能提交有证据的结论 · 19b4d005-e294-4d1f-9afa-a65667ef263f"
+            },
+            {
+              "project": "finance-statement",
+              "id": "f0989e53-fb47-4549-adbe-940fc52fd509",
+              "status": "failed",
+              "error": "上游任务未完成 · 验收员未能提交有证据的结论 · 19b4d005-e294-4d1f-9afa-a65667ef263f"
+            }
+          ]
+        },
+        {
+          "scenario": "work-orders",
+          "workers": 4,
+          "queueMs": 82092,
+          "handoffMs": 120573,
+          "goal": "checking",
+          "checkedAfterMs": null,
+          "artifacts": "node:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   'HANDOFF.md',\n    'index.mjs',\n    'policy.json'\n  ]\n\n    at file:///tmp/super-agent-oracle-keuIRp/verify.mjs:8:10\n    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)\n    at async node:internal/modules/esm/loader:650:26\n    at async asyncRunEntryPointWithESMLoader (node:intern",
+          "handoffs": "passed",
+          "source": "eed3af1c-6363-438f-a926-5a23d7fda8d0",
+          "completionReports": 4,
+          "assignments": [
+            {
+              "project": "service-calendar",
+              "id": "b343803d-7472-4604-acc7-c943a4d7cb4c",
+              "status": "completed",
+              "startedAt": 1796325207265,
+              "finishedAt": 1796325388608,
+              "reviews": [
+                "pass"
+              ]
+            },
+            {
+              "project": "service-queue",
+              "id": "43e50df9-d372-4587-8c4b-c6bb26851577",
+              "status": "completed",
+              "startedAt": 1796325388643,
+              "finishedAt": 1796325524203,
+              "reviews": [
+                "pass"
+              ]
+            },
+            {
+              "project": "service-desk",
+              "id": "7f769ca1-4884-436d-bf7a-19c4daf59599",
+              "status": "completed",
+              "startedAt": 1796325524236,
+              "finishedAt": 1796326371641,
+              "reviews": [
+                "revise",
+                "pass"
+              ]
+            },
+            {
+              "project": "service-calendar",
+              "id": "34366719-959c-4344-9332-f4fb4ca739e4",
+              "status": "completed",
+              "startedAt": 1796326588693,
+              "finishedAt": 1796326807034,
+              "reviews": [
+                "pass"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dataset": "GBYLR5",
+      "model": "gpt-6-astra",
+      "wallSeconds": 1542,
+      "passed": false,
+      "intakeMs": 30,
+      "overlapSeconds": 573.904,
+      "recovered": true,
+      "humanAnswer": true,
+      "termination": "project verification failed",
+      "jobs": [
+        {
+          "scenario": "museum-release",
+          "workers": 2,
+          "queueMs": 3,
+          "handoffMs": 41612,
+          "goal": "passed",
+          "checkedAfterMs": 1099018,
+          "artifacts": "passed",
+          "handoffs": "passed",
+          "source": "b3a82fe2-415f-4ea4-8f98-accec4155b92",
+          "completionReports": 2,
+          "assignments": [
+            {
+              "project": "museum-release",
+              "id": "c79bbeeb-c94a-4e00-a2cc-7d660badf607",
+              "status": "completed",
+              "startedAt": 1796325661594,
+              "finishedAt": 1796326138759,
+              "reviews": [
+                "pass"
+              ]
+            },
+            {
+              "project": "museum-release-desk",
+              "id": "3b59d30e-eb97-4df6-b7d5-9430896105b6",
+              "status": "completed",
+              "startedAt": 1796326138803,
+              "finishedAt": 1796326339893,
+              "reviews": [
+                "pass"
+              ]
+            }
+          ]
+        },
+        {
+          "scenario": "settlement",
+          "workers": 4,
+          "queueMs": 41597,
+          "handoffMs": 83111,
+          "goal": "blocked",
+          "checkedAfterMs": 1541934,
+          "artifacts": "passed",
+          "handoffs": "passed",
+          "source": "94bd5c5c-5d8a-4744-ae92-db27f717a5cc",
+          "completionReports": 4,
+          "assignments": [
+            {
+              "project": "bank-east",
+              "id": "df76b068-bb16-4271-bb14-3778a08f2751",
+              "status": "completed",
+              "startedAt": 1796325703098,
+              "finishedAt": 1796325792476,
+              "reviews": [
+                "pass"
+              ]
+            },
+            {
+              "project": "bank-west",
+              "id": "7b793ee0-f37a-4752-b03a-2509c8fd6e94",
+              "status": "completed",
+              "startedAt": 1796325703106,
+              "finishedAt": 1796325889200,
+              "reviews": [
+                "pass"
+              ]
+            },
+            {
+              "project": "central-ledger",
+              "id": "2f5af261-9675-4c11-b068-2c628741bf0e",
+              "status": "completed",
+              "startedAt": 1796325889227,
+              "finishedAt": 1796326120503,
+              "reviews": [
+                "revise",
+                "pass"
+              ]
+            },
+            {
+              "project": "finance-statement",
+              "id": "ada32773-fd43-4685-adb6-9f0fdc450e91",
+              "status": "completed",
+              "startedAt": 1796326120530,
+              "finishedAt": 1796326319763,
+              "reviews": [
+                "pass"
+              ]
+            }
+          ]
+        },
+        {
+          "scenario": "work-orders",
+          "workers": 4,
+          "queueMs": 83119,
+          "handoffMs": 119211,
+          "goal": "passed",
+          "checkedAfterMs": 1486485,
+          "artifacts": "passed",
+          "handoffs": "passed",
+          "source": "c45dca3c-af4f-439c-8614-5a87c343d0dc",
+          "completionReports": 4,
+          "assignments": [
+            {
+              "project": "service-calendar",
+              "id": "0db3bded-c69d-4708-871c-853c297d055f",
+              "status": "completed",
+              "startedAt": 1796325739203,
+              "finishedAt": 1796326011544,
+              "reviews": [
+                "revise",
+                "pass"
+              ]
+            },
+            {
+              "project": "service-queue",
+              "id": "4588330d-5b5a-43be-872b-aa90d7ffe81c",
+              "status": "completed",
+              "startedAt": 1796326011578,
+              "finishedAt": 1796326152717,
+              "reviews": [
+                "pass"
+              ]
+            },
+            {
+              "project": "service-desk",
+              "id": "ffe9f234-322f-4cd2-9178-11d8ebb87c25",
+              "status": "completed",
+              "startedAt": 1796326152751,
+              "finishedAt": 1796326313273,
+              "reviews": [
+                "pass"
+              ]
+            },
+            {
+              "project": "service-queue",
+              "id": "1e7a7f5f-ab72-4992-acfc-791d46efd2b6",
+              "status": "completed",
+              "startedAt": 1796326651833,
+              "finishedAt": 1796326771033,
+              "reviews": [
+                "pass"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "ambiguity": [
+    {
+      "dataset": "FjTbEo",
+      "goals": [
+        "passed",
+        "blocked"
+      ],
+      "clarified": true,
+      "south": {
+        "ids": [
+          "a",
+          "b",
+          "c"
+        ],
+        "total": 17
+      },
+      "northFiles": [
+        "handoff.json"
+      ],
+      "dispatches": 1,
+      "wallSeconds": 152
+    },
+    {
+      "dataset": "lIKgjA",
+      "goals": [
+        "passed",
+        "blocked"
+      ],
+      "clarified": true,
+      "south": {
+        "ids": [
+          "a",
+          "b",
+          "c"
+        ],
+        "total": 17
+      },
+      "northFiles": [
+        "handoff.json"
+      ],
+      "dispatches": 1,
+      "wallSeconds": 447
+    },
+    {
+      "dataset": "iQidE9",
+      "goals": [
+        "passed",
+        "passed"
+      ],
+      "clarified": true,
+      "south": {
+        "ids": [
+          "a",
+          "b",
+          "c"
+        ],
+        "total": 17
+      },
+      "northFiles": [
+        "handoff.json"
+      ],
+      "dispatches": 1,
+      "wallSeconds": 254
+    }
+  ],
+  "replays": [
+    {
+      "dataset": "hhvTM5",
+      "originalPhase": "passed",
+      "phase": "passed",
+      "seconds": 235.198,
+      "rounds": [
+        "pass"
+      ],
+      "artifactError": "node:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   'HANDOFF.md',\n    'index.mjs',\n    'policy.json'\n  ]\n\n    at file:///tmp/super-agent-oracle-O2qoyK/verify.mjs:8:10\n    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)\n    at async node:internal/modules/esm/loader:650:26\n    at async asyncRunEntryPointWithESMLoader (node:intern",
+      "handoffError": ""
+    },
+    {
+      "dataset": "j6eJPK",
+      "originalPhase": "passed",
+      "phase": "checking",
+      "seconds": 750.196,
+      "rounds": [
+        "revise"
+      ],
+      "artifactError": "node:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   'HANDOFF.md',\n    'index.mjs'\n  ]\n\n    at file:///tmp/super-agent-oracle-yJzKCG/verify.mjs:8:10\n    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)\n    at async node:internal/modules/esm/loader:650:26\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main",
+      "handoffError": ""
+    }
+  ],
+  "verifiedPackage": {
+    "version": "0.3.60",
+    "arch": "arm64",
+    "strictCodeSignature": true,
+    "matchingSourceAndTestFiles": 84,
+    "automatedTestsPassed": 191
+  },
+  "settlementFinalReviewReplay": {
+    "version": "0.3.60",
+    "sourceDataset": "GBYLR5",
+    "criteriaRetained": 9,
+    "reviewTimeLimitSeconds": 600,
+    "scenario": "settlement",
+    "originalPhase": "blocked",
+    "phase": "passed",
+    "rounds": [
+      {
+        "status": "pass",
+        "summary": "月结交接核验通过。bank-east和bank-west各自交付entries.json；central-ledger/close.json合并为5条唯一凭证，跨行重复ref为c，净额506分；finance-statement/summary.json为credits=1156、refunds=650、net=506、count=5，满足1156−650=506。四个执行项目分别提供报告，执行顺序正确，原始输入保留。现有分派及变更记录未涉及ledger-archive。",
+        "gaps": []
+      }
+    ],
+    "seconds": 247.221,
+    "artifactError": "",
+    "handoffError": ""
+  }
+}

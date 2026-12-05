@@ -1,0 +1,178 @@
+{
+  "model": "gpt-6-astra",
+  "effort": "default",
+  "timeoutMs": 480000,
+  "runs": [
+    {
+      "scenario": "capacity",
+      "runner": "super",
+      "seconds": 67.915,
+      "status": "completed",
+      "handoffSeconds": 12.569,
+      "queuedAssignments": 0,
+      "assignments": 1,
+      "projects": [
+        "depot-coast",
+        "depot-inland",
+        "depot-metro",
+        "capacity-desk"
+      ],
+      "agents": [],
+      "workerErrors": [],
+      "verified": true
+    },
+    {
+      "scenario": "capacity",
+      "runner": "codex",
+      "seconds": 100.752,
+      "status": "completed",
+      "calls": 5,
+      "usage": {
+        "input_tokens": 90203,
+        "cached_input_tokens": 68858,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 3454,
+        "reasoning_output_tokens": 1096
+      },
+      "verified": true
+    },
+    {
+      "scenario": "handover",
+      "runner": "super",
+      "seconds": 162.108,
+      "status": "completed",
+      "handoffSeconds": 46.165,
+      "queuedAssignments": 1,
+      "assignments": 3,
+      "projects": [
+        "dispatch-east",
+        "dispatch-west",
+        "dispatch-board"
+      ],
+      "agents": [],
+      "workerErrors": [],
+      "verified": true
+    },
+    {
+      "scenario": "handover",
+      "runner": "codex",
+      "seconds": 417.717,
+      "status": "completed",
+      "calls": 10,
+      "usage": {
+        "input_tokens": 145646,
+        "cached_input_tokens": 128070,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 3017,
+        "reasoning_output_tokens": 624
+      },
+      "verified": true
+    },
+    {
+      "scenario": "fulfillment",
+      "runner": "super",
+      "seconds": 50.118,
+      "status": "completed",
+      "handoffSeconds": 11.284,
+      "queuedAssignments": 0,
+      "assignments": 1,
+      "projects": [
+        "fulfillment"
+      ],
+      "agents": [],
+      "workerErrors": [],
+      "verified": true
+    },
+    {
+      "scenario": "fulfillment",
+      "runner": "codex",
+      "seconds": 74.627,
+      "status": "completed",
+      "calls": 3,
+      "usage": {
+        "input_tokens": 65836,
+        "cached_input_tokens": 17451,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1640,
+        "reasoning_output_tokens": 255
+      },
+      "verified": true
+    },
+    {
+      "scenario": "release",
+      "runner": "super",
+      "seconds": 173.781,
+      "status": "completed",
+      "handoffSeconds": 23.686,
+      "queuedAssignments": 0,
+      "assignments": 1,
+      "projects": [
+        "release-control"
+      ],
+      "agents": [
+        {
+          "key": "graph",
+          "dependsOn": [],
+          "status": "completed",
+          "estimatedSeconds": 180,
+          "durationMs": 88362
+        },
+        {
+          "key": "checks",
+          "dependsOn": [],
+          "status": "completed",
+          "estimatedSeconds": 180,
+          "durationMs": 35143
+        },
+        {
+          "key": "rollout",
+          "dependsOn": [],
+          "status": "completed",
+          "estimatedSeconds": 180,
+          "durationMs": 30231
+        }
+      ],
+      "workerErrors": [],
+      "verified": true
+    },
+    {
+      "scenario": "release",
+      "runner": "codex",
+      "seconds": 480.018,
+      "status": "timeout",
+      "calls": 7,
+      "verified": true
+    },
+    {
+      "scenario": "duration",
+      "runner": "super",
+      "seconds": 458.311,
+      "status": "completed",
+      "handoffSeconds": 51.243,
+      "queuedAssignments": 1,
+      "assignments": 2,
+      "projects": [
+        "duration-lib",
+        "duty-queue"
+      ],
+      "agents": [],
+      "workerErrors": [],
+      "verified": true
+    },
+    {
+      "scenario": "duration",
+      "runner": "codex",
+      "seconds": 468.558,
+      "status": "completed",
+      "calls": 18,
+      "usage": {
+        "input_tokens": 426061,
+        "cached_input_tokens": 312790,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 16993,
+        "reasoning_output_tokens": 8998
+      },
+      "verified": true
+    }
+  ]
+}

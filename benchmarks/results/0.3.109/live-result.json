@@ -1,0 +1,7 @@
+{
+  "model": "gpt-6-astra",
+  "workloads": 3,
+  "serialMs": 27671,
+  "parallelMs": 43127,
+  "servers": 1
+}

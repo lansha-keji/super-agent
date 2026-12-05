@@ -1,0 +1,22 @@
+#!/bin/sh
+# OpenSSH reads this helper's stdout directly. Authentication input never enters tool history.
+if [ -n "${SUPER_AGENT_SSH_SOCKET:-}" ]; then
+  case "$1" in
+    *"'s password:"*) printf '%s\n' "$1" | /usr/bin/nc -U "$SUPER_AGENT_SSH_SOCKET"; exit $? ;;
+  esac
+fi
+exec /usr/bin/osascript - "$1" "${SSH_ASKPASS_PROMPT:-}" <<'APPLESCRIPT'
+on run argv
+  set promptText to item 1 of argv
+  set promptKind to item 2 of argv
+  if promptKind is "confirm" or promptText contains "(yes/no" then
+    display dialog promptText with title "Super Agent · SSH" buttons {"Cancel", "Confirm"} default button "Confirm" cancel button "Cancel"
+    return "yes"
+  else if promptKind is "none" then
+    display dialog promptText with title "Super Agent · SSH" buttons {"OK"} default button "OK"
+    return ""
+  end if
+  set response to display dialog promptText with title "Super Agent · SSH" default answer "" with hidden answer buttons {"Cancel", "OK"} default button "OK" cancel button "Cancel"
+  return text returned of response
+end run
+APPLESCRIPT

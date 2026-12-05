@@ -1,0 +1,38 @@
+{
+  "release": "0.3.109",
+  "codexCli": "0.151.0",
+  "model": "gpt-6-astra",
+  "workload": "Three independent local desktop chats. Each reads its own data.json array, computes a sum and writes result.txt. Elapsed milliseconds cover the batch until all three result files were verified.",
+  "expectedFileResults": [
+    33,
+    29,
+    41
+  ],
+  "legacyParallelBatchMs": [
+    28022,
+    24663
+  ],
+  "codexParallelBatchMs": [
+    17473,
+    11742
+  ],
+  "legacyMeanMs": 26342.5,
+  "codexMeanMs": 14607.5,
+  "observedReductionPercent": 44.55,
+  "finalPackagedParallelBatchMs": 13560,
+  "finalPackagedCliProcessCount": 1,
+  "initialUnoptimizedCodexTrial": {
+    "model": "gpt-6-astra",
+    "workloads": 3,
+    "serialMs": 27671,
+    "parallelMs": 43127,
+    "servers": 1
+  },
+  "notes": "Two live batches per runtime for the means. Provider latency varies. The packaged Electron service was tested separately on an isolated profile. Timings do not measure Super Agent dispatch or cloud workers.",
+  "records": [
+    "legacy-parallel.json",
+    "live-optimized.json",
+    "live-result.json",
+    "packaged-parallel.json"
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "model": "gpt-6-astra",
+  "workloads": 3,
+  "rounds": [
+    {
+      "mode": "parallel",
+      "ms": 17473,
+      "durations": [
+        8440,
+        9912,
+        17442
+      ]
+    },
+    {
+      "mode": "serial",
+      "ms": 48565,
+      "durations": [
+        9150,
+        10112,
+        29288
+      ]
+    },
+    {
+      "mode": "serial",
+      "ms": 21009,
+      "durations": [
+        6782,
+        7672,
+        6539
+      ]
+    },
+    {
+      "mode": "parallel",
+      "ms": 11742,
+      "durations": [
+        11728,
+        11468,
+        9625
+      ]
+    }
+  ],
+  "servers": 1
+}

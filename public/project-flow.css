@@ -1,0 +1,72 @@
+.super-mode .sidebar {width:clamp(270px,25vw,364px);padding:0 12px}
+.super-mode #super-panel {padding:0 1px 12px;scrollbar-width:thin;scrollbar-color:var(--line) transparent;min-height:0}
+.super-mode .sidebar-top {color:var(--muted);min-height:49px}
+.flow-hero {position:relative;display:flex;align-items:center;gap:9px;padding:13px 6px 23px}
+.flow-hero::after {content:'';position:absolute;bottom:9px;left:8px;right:8px;height:1px;background:var(--line)}
+.flow-mark {display:grid;place-items:center;color:var(--ink)}
+.flow-mark svg {width:27px;height:27px}
+.flow-hero strong {font:650 23px/1.15 Inter,-apple-system,sans-serif;letter-spacing:-1px}
+.flow-live {margin-left:auto;display:flex;align-items:center;gap:5px;font-size:10px;color:var(--muted);white-space:nowrap}
+.flow-live::before,.flow-state::before {content:'';width:5px;height:5px;border-radius:50%;background:currentColor}
+.flow-live.on {color:var(--git-added)}
+.super-mode .super-tabs {display:grid;grid-template-columns:1fr 1.22fr .76fr;gap:4px;margin:0 0 13px}
+.super-mode .super-tabs button {display:flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;border:1px solid var(--line);border-radius:7px;font-size:11px;padding:7px 2px;background:var(--bg)}
+.super-mode .super-tabs button svg {width:13px;height:13px}
+.super-mode .super-tabs button[aria-pressed=true] {background:var(--active);border-color:var(--line);color:var(--ink)}
+.flow-heading {display:flex;align-items:center;gap:6px;margin:13px 3px 9px;color:var(--muted);font-size:12px}
+.flow-count {color:var(--ink);background:var(--active);border-radius:5px;padding:1px 5px;font:11px ui-monospace,monospace}
+.flow-heading small {margin-left:auto;color:var(--faint)}
+.flow-project {border:1px solid var(--line);border-radius:11px;margin:0 0 9px;background:var(--bg);overflow:hidden}
+.flow-project:has(.flow-chat[data-status=running]),.flow-project:has(.chosen) {border-color:var(--faint)}
+.flow-project-head,.flow-files {display:flex;align-items:center}
+.flow-project-head {min-height:38px;gap:4px;padding:1px 6px}
+.flow-project-toggle {min-width:0;display:flex;align-items:center;gap:5px;text-align:left;flex:1;padding:3px 0}
+.flow-project-toggle strong,.flow-chat-line strong,.flow-model,.flow-branch {white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.flow-project-toggle strong {font-size:13px;font-weight:630}
+.twisty svg {width:11px;color:var(--muted)}
+.folder-icon {color:var(--muted)}
+.folder-icon svg {width:15px}
+.flow-branch {display:inline-flex;align-items:center;gap:2px;max-width:36%;flex-shrink:1;border-radius:4px;padding:2px 4px;background:var(--active);color:var(--muted);font:10px ui-monospace,monospace}
+.flow-branch:empty {display:none}.flow-branch svg {width:10px;height:10px}
+.flow-pin {display:grid;place-items:center;width:23px;height:23px;border-radius:5px;color:var(--muted)}
+.flow-pin:hover,.flow-pin[aria-pressed=true] {color:var(--ink);background:var(--active)}
+.flow-pin svg {width:13px;height:13px}
+.flow-files {padding:0 9px;min-height:28px;background:var(--rail);border-block:1px solid var(--line)}
+.flow-files button {display:flex;align-items:center;gap:5px;color:var(--muted);padding:4px;font-size:11px}
+.flow-files button:hover,.flow-more:hover {color:var(--ink)}.flow-files svg {width:12px;height:12px}
+.flow-files .flow-diff {flex:1}
+.flow-stats {margin-left:auto;display:flex;align-items:center;gap:7px;color:var(--muted);font:10px ui-monospace,monospace}
+.flow-stats .insert {color:var(--git-added)}.flow-stats .delete {color:var(--git-removed)}
+.flow-stats small {border:1px solid var(--line);color:var(--ink);border-radius:4px;padding:0 4px;font:inherit}
+.flow-lane {padding:3px 5px 5px 8px}.flow-lane:empty {display:none}
+.flow-chat {--accent:var(--muted);position:relative;display:flex;align-items:center;gap:9px;width:100%;text-align:left;min-height:52px;padding:6px 5px 6px 23px;border:1px solid transparent;border-radius:8px}
+.flow-chat::before,.flow-chat::after {content:'';position:absolute;left:6px;border-color:color-mix(in srgb,var(--accent) 68%,transparent);border-style:solid}
+.flow-chat::before {top:-2px;height:55%;width:13px;border-width:0 0 1.5px 1.5px;border-bottom-left-radius:8px}
+.flow-run:not(:last-child) .flow-chat::after {top:50%;bottom:-2px;border-width:0 0 0 1.5px}
+.flow-chat:hover {background:var(--hover)}
+.flow-chat.chosen {background:var(--active);border-color:var(--line)}
+.flow-avatar {position:relative;display:grid;place-items:center;flex:none;width:25px;height:25px;border:1px solid color-mix(in srgb,var(--accent) 50%,transparent);border-radius:50%;color:var(--accent);background:var(--bg)}
+.flow-avatar svg {width:14px;height:14px}
+.flow-chat-info {min-width:0;flex:1}.flow-chat-line,.flow-meta,.flow-state {display:flex;align-items:center;gap:6px}
+.flow-chat-line strong {font-size:12px;font-weight:550}.flow-chat-line time {margin-left:auto;color:var(--muted);font:10px ui-monospace,monospace;white-space:nowrap}
+.flow-meta {margin-top:4px;font:10px ui-monospace,monospace;color:var(--muted)}
+.flow-state {gap:4px;color:var(--accent);flex:none}.flow-chat[data-status=failed] .flow-state {color:var(--git-removed)}
+.flow-more,.flow-empty {padding:4px 10px 8px 31px;font-size:11px;color:var(--muted)}
+.super-mode .super-actions {display:flex;margin:0 0 4px;gap:2px}.super-actions .nav-button {font-size:11px;gap:3px;padding:5px 2px;justify-content:center;white-space:nowrap}
+.super-actions svg {width:13px}.super-mode .sidebar-foot {padding:6px 0}.super-mode .diff-foot {display:none}
+@media(max-width:980px){.super-mode .sidebar{width:245px;padding:0 8px}.flow-hero strong{font-size:20px}.flow-chat{gap:6px;padding-left:19px}}
+
+.flow-chat[data-status=running] .flow-state{color:var(--git-added)}
+
+.flow-run {position:relative}
+.flow-run:not(:last-child)::before {content:'';position:absolute;top:50px;bottom:0;left:7px;border-left:1.5px solid var(--line)}
+.flow-steps {margin:0 6px 5px 24px;color:var(--muted);font-size:11px}
+.flow-steps summary {cursor:pointer;padding:3px 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.flow-steps summary:hover {color:var(--ink);background:var(--hover);border-radius:4px}
+.flow-steps ol {padding:5px 4px 4px;margin:0;list-style:none}
+.flow-steps li {display:grid;grid-template-columns:16px 1fr auto;gap:5px;align-items:baseline;margin:4px 0}
+.flow-number {text-align:center;font-variant-numeric:tabular-nums}
+.flow-step-name {overflow-wrap:anywhere}
+.flow-steps li[aria-current=step] {color:var(--ink);font-weight:600}
+.flow-steps li[data-status=completed] .flow-number {color:var(--git-added)}
+.flow-steps li[data-status=failed] small {color:var(--git-removed)}

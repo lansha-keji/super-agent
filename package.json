@@ -1,0 +1,58 @@
+{
+  "name": "super-agent",
+  "version": "0.3.109",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "electron .",
+    "check": "find src public -name \"*.js\" -o -name \"*.cjs\" | xargs -n 1 node --check",
+    "package": "electron-packager . \"Super Agent\" --platform=darwin --arch=arm64 --out=output --overwrite --app-bundle-id=local.superagent.app --ignore=\"^/(output|benchmarks|[.]git|[.]super-agent-worker)(/|$)\" --asar.unpack=\"**/{*.node,spawn-helper,chat-window-reader,ssh-askpass,codex}\"",
+    "postpackage": "node native/install-python.mjs \"output/Super Agent-darwin-arm64/Super Agent.app/Contents/Resources\" && codesign --force --deep --sign - \"output/Super Agent-darwin-arm64/Super Agent.app\" && codesign --verify --deep --strict \"output/Super Agent-darwin-arm64/Super Agent.app\"",
+    "worker": "node src/worker.js",
+    "build:viewer": "esbuild src/file-viewer.js --bundle --format=esm --minify --outfile=public/vendor/file-viewer.js && esbuild src/terminal-view.js --bundle --format=esm --minify --outfile=public/vendor/terminal-view.js && chmod +x node_modules/node-pty/prebuilds/darwin-arm64/spawn-helper",
+    "prestart": "npm run build:viewer && node native/build.mjs",
+    "prepackage": "npm run build:viewer && node native/build.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@codemirror/lang-cpp": "^6.0.3",
+    "@codemirror/lang-css": "^6.3.1",
+    "@codemirror/lang-html": "^6.4.12",
+    "@codemirror/lang-java": "^6.0.2",
+    "@codemirror/lang-javascript": "^6.2.5",
+    "@codemirror/lang-json": "^6.0.2",
+    "@codemirror/lang-markdown": "^6.5.3",
+    "@codemirror/lang-python": "^6.2.1",
+    "@codemirror/lang-rust": "^6.0.2",
+    "@codemirror/lang-xml": "^6.1.0",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/search": "^6.7.3",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.44.2",
+    "@lezer/highlight": "^1.2.5",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@tencent-connect/qqbot-connector": "1.2.0",
+    "@tencent-connect/qqbot-nodejs": "1.0.4",
+    "@xterm/addon-fit": "^0.11.0",
+    "@xterm/xterm": "^6.0.0",
+    "cron-parser": "^5.10.7",
+    "diff": "^8.0.4",
+    "dompurify": "^3.5.0",
+    "marked": "^18.4.0",
+    "node-pty": "^1.1.0",
+    "qrcode": "1.5.4",
+    "undici": "^7.30.3",
+    "zod": "^4.6.7"
+  },
+  "main": "src/main.js",
+  "productName": "Super Agent",
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "@openai/codex": "0.151.0",
+    "electron": "45.6.0",
+    "esbuild": "^0.28.2"
+  }
+}
