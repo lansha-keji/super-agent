@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
+import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
@@ -17,7 +17,16 @@ function fixture(t) {
   t.after(() => { service.stop(); rmSync(directory, { recursive: true, force: true }); });
   return { root, request: (...args) => service.request(...args),
     state: () => JSON.parse(readFileSync(join(directory, 'state.json'))),
-    restart() { service.stop(); service = start(); } };
+    restart(editOfflineState) {
+      service.stop();
+      if (editOfflineState) {
+        const file = join(directory, 'state.json');
+        const state = JSON.parse(readFileSync(file));
+        editOfflineState(state);
+        writeFileSync(file, JSON.stringify(state));
+      }
+      service = start();
+    } };
 }
 
 function heartbeatFixture(t, beats = [], handlers = {}, options = {}) {
@@ -210,7 +219,7 @@ test('routes to old and new projects, remembers decisions, and resumes an overdu
           case 2: delta = make('dispatch_task',{stages,threadId:old.id,task:'更新原有对话'}); break;
           case 3: {
             const {threadId,turnId} = JSON.parse(previous.content);
-            delta = make('schedule_heartbeat',{threadId,turnId,reason:'核验旧对话',delaySeconds:1}); break;
+            delta = make('schedule_heartbeat',{threadId,turnId,reason:'核验旧对话',delaySeconds:60}); break;
           }
           case 4: delta = make('dispatch_task',{stages,projectId:project.id,task:'新增项目对话'}); break;
           case 5: delta = make('dispatch_task',{stages,projectName:'另一项目',task:'新项目任务'}); break;
@@ -260,7 +269,12 @@ test('routes to old and new projects, remembers decisions, and resumes an overdu
   assert.equal(after.turns[1].dispatchMode, undefined);
   assert.equal(command(after.turns[1]).status, 'failed');
   assert.match(command(after.turns[1]).text, /禁用该工具/);
-  f.restart();
+  // Model downtime explicitly so the live monitor cannot fire while setup is still running.
+  f.restart(s=>{
+    const saved=s.threads[id].heartbeats.find(b=>b.id===scheduled.id);
+    assert.equal(saved.state,'pending');
+    saved.dueAt=saved.promisedAt=Date.now()-1000;
+  });
   await waitFor(s=>{
     const parent=s.threads[id], watch=parent.heartbeats.find(b=>b.id===scheduled.id);
     return watch.state==='checked';
